@@ -35,3 +35,12 @@ FROM generate_series(1, 1000000) AS s(i);
 
 till now which we have done its the manual approach to cache the data in the redis.
 Now we will see the annotations approach.
+
+AS we can see we have reduced to code to
+//get the product by id
+@Cacheable(value="products",key="#id")
+    public ProductResponse getProductById(Long id){
+    var product= productRepo.findById(id).orElseThrow(()->new RuntimeException("Product not found"));
+    var productResponse= ProductResponse.from(product);
+    return productResponse;
+}
