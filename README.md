@@ -47,3 +47,23 @@ AS we can see we have reduced to code to
 
 now hit the url after runing the application(swagger api)
 http://localhost:8081/swagger-ui.html
+
+hitting the http://localhost:8081/api/v1/products/1, we are getting 
+Hibernate:
+select
+p1_0.id,
+p1_0.category,
+p1_0.created_at,
+p1_0.name,
+p1_0.price,
+p1_0.stock
+from
+products p1_0
+where
+p1_0.id=?
+
+but in second time we didnt get query as we get the data from the cache not from the database.
+
+we get the below from the redis 
+127.0.0.1:6379> KEYS *
+1) "products::1"
