@@ -18,6 +18,8 @@ public class CachedProductService {
     //get the product by id
     @Cacheable(value="products",key="#id")
     public ProductResponse getProductById(Long id){
+
+        log.info("Getting product with id: {}", id);
         var product= productRepo.findById(id).orElseThrow(()->new RuntimeException("Product not found"));
         var productResponse= ProductResponse.from(product);
         return productResponse;

@@ -44,3 +44,6 @@ AS we can see we have reduced to code to
     var productResponse= ProductResponse.from(product);
     return productResponse;
 }
+
+now hit the url after runing the application(swagger api)
+http://localhost:8081/swagger-ui.html
