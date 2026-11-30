@@ -32,3 +32,6 @@ then run the springboot application....till now we havent write any code related
     (i % 500),
     NOW() - (i % 365) * INTERVAL '1 day'
 FROM generate_series(1, 1000000) AS s(i);
+
+till now which we have done its the manual approach to cache the data in the redis.
+Now we will see the annotations approach.
