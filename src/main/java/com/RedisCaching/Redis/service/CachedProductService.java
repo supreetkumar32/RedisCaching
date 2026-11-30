@@ -8,10 +8,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import java.io.Serializable;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class CachedProductService {
+public class CachedProductService implements Serializable {
 
     private final ProductRepo productRepo;
 
